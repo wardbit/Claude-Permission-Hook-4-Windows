@@ -1,0 +1,36 @@
+{
+  "hooks": {
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "command": "uv run --project ~\\.claude\\hooks\\scripts\\notice python ~\\.claude\\hooks\\scripts\\notice\\main.py --title \"Claude Code\" 有新状态...",
+            "type": "command"
+          }
+        ],
+        "matcher": "permission_prompt|idle_prompt|auth_success|elicitation_dialog"
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "command": "uv run --project ~\\.claude\\hooks\\scripts\\notice python ~\\.claude\\hooks\\scripts\\notice\\main.py --title \"Claude Code\" 需要授权...",
+            "type": "command"
+          }
+        ],
+        "matcher": "Task|TaskOutput|Bash|Glob|Grep|ExitPlanMode|Read|Edit|Write|NotebookEdit|WebFetch|TodoWrite|WebSearch|KillShell|AskUserQuestion|Skill|EnterPlanMode|MCPSearch"
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "command": "uv run --project ~\\.claude\\hooks\\scripts\\notice python ~\\.claude\\hooks\\scripts\\notice\\main.py --title \"Claude Code\" 任务完成",
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  }
+}
